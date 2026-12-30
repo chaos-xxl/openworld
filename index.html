@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <link rel="canonical" href="https://chaos-xxl.github.io/openworld/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#efe9e1">
+  <title>OpenWorld (方寸) · Explore your AI memories in 3D</title>
+  <meta name="description" content="OpenWorld turns memories from your AI conversations into an interactive 3D world. 方寸把你和 AI 助手聊过的事变成一个可以探索的 3D 小世界。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OpenWorld · 方寸">
+  <meta property="og:url" content="https://chaos-xxl.github.io/openworld/">
+  <meta property="og:title" content="OpenWorld (方寸) · Explore your AI memories in 3D">
+  <meta property="og:description" content="Turn memories from your AI conversations into a 3D world. Explore the scene and click an object to read its related records.">
+  <meta property="og:image" content="https://chaos-xxl.github.io/openworld/og.jpg?v=070">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="A tiny island with cascading waterfalls in clay and a forest with a hidden study in ink">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenWorld (方寸) · Explore your AI memories in 3D">
+  <meta name="twitter:description" content="OpenWorld turns memories from your AI conversations into an interactive 3D world. Try the demo in your browser using fictional records.">
+  <meta name="twitter:image:alt" content="A clay island with waterfalls and a hand-drawn forest with a tiny study beneath the trees.">
+  <meta name="twitter:image" content="https://chaos-xxl.github.io/openworld/og.jpg?v=070">
+  <link rel="stylesheet" href="site.css?v=split1">
+  <script>
+    const lang = new URLSearchParams(location.search).get('lang');
+    if (lang === 'en' || (lang !== 'zh' && !navigator.language.startsWith('zh'))) document.documentElement.lang = 'en';
+  </script>
+  <noscript>
+    <style>.tools button, .collection, #grow, .viewer-tools, #copy-prompt, #preview { display: none; }</style>
+  </noscript>
+  <script defer src="ambient.js?v=070"></script>
+  <script defer src="site.js?v=split1"></script>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 48 48" stroke="none">
+      <path fill="#8c5c3b" d="M2 25 24 34 46 25V35L24 45 2 35Z"/>
+      <path fill="#b17a4d" d="M2 25 24 34V45L2 35Z"/>
+      <path fill="#668a60" d="M2 23 24 31 46 23V29L24 39 2 29Z"/>
+      <path fill="#9cb674" d="M2 23 24 13 46 23 24 33Z"/>
+      <path fill="#76b8bd" d="m2 23 8-3 5 1 3 4 6 2 10 1.5L24 33Z"/>
+      <path fill="#5a949e" d="M2 23 24 33V39L2 29Z"/>
+      <path fill="#f4dc9d" d="M13 17 21 12 30 17V24L22 27 13 23Z"/>
+      <path fill="#fff1c7" d="m13 16 5-6 4 9v8l-9-4Z"/>
+      <path fill="#734a36" d="M16 24V18L19 19V25ZM24 20 28 18V22L24 24Z"/>
+      <path fill="#a85236" d="m11 17 6-9 10-4 6 10-11 6-5-9-4 7Z"/>
+      <path fill="#cf7141" d="m17 8 10-4 6 10-11 5Z"/>
+      <path fill="#795037" d="M35 13H37V25H35Z"/>
+      <path fill="#356b4e" d="m36 3 5 10h-2l4 8-7 2-7-2 4-8h-2Z"/>
+      <path fill="#548258" d="m36 3-5 10h2l-4 8 7 2Z"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 16 16" stroke="none" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M7 12a5 5 0 1 1 10 0 5 5 0 1 1-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19a5 5 0 0 1-.8-9.94A6.6 6.6 0 0 1 19 10a4.6 4.6 0 0 1-1.5 9Z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M5.7 14a4 4 0 0 1 .7-8 6.2 6.2 0 0 1 11.8 1.2 3.6 3.6 0 0 1 .2 7.2M9 13l-2 5m6-3-2.5 7m6-7-2 5"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2.7-4.4M5 16h8a3 3 0 1 1-3 3"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3m-6 16 3-3 3 3M3 10l4.67-.5L6 5m12 0-1.67 4.5L21 10M3 14l4.67.5L6 19m12 0-1.67-4.5L21 14"/></symbol>
+    <symbol id="i-below" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="rotation" viewBox="0 0 28 20"><path d="M8 6C-2 8 0 15 14 15S30 8 20 6m-9 6 3 3-3 3M14 2v8"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="brand" href="#top">
+      <svg aria-hidden="true"><use href="#mark"/></svg>
+      <span data-zh>方寸</span><span data-en>OpenWorld</span><small data-zh>OpenWorld</small>
+    </a>
+    <nav>
+      <a href="#worlds"><span data-zh>在线演示</span><span data-en>Demo</span></a>
+      <a href="#people"><span data-zh>八位岛主</span><span data-en>Islanders</span></a>
+      <a href="#make"><span data-zh>生成指南</span><span data-en>Make yours</span></a>
+      <a href="#join"><span data-zh>一起共创</span><span data-en>Contribute</span></a>
+    </nav>
+    <div class="tools">
+      <button id="sound" type="button" aria-pressed="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/>
+          <path class="audible" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+        </svg>
+      </button>
+      <button id="lang" type="button"><span data-zh lang="en">English</span><span data-en lang="zh-CN">中文</span></button>
+      <a id="project" class="button dark" href="https://github.com/chaos-xxl/openworld" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub">
+        <svg aria-hidden="true"><use href="#github"/></svg><span><span class="wide">Star on </span>GitHub</span><span id="stars" hidden></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap showcase" id="worlds" aria-labelledby="title">
+      <div class="hero">
+        <div class="intro">
+          <div class="eyebrow">
+            <svg viewBox="0 0 35 24" aria-hidden="true"><path d="M2 18h31M9 22h17M10 15a7.5 7.5 0 0 1 15 0M17.5 1v3M8 4l2 2M2 10l3 1M27 4l-2 2m8 4-3 1"/></svg>
+            <span data-zh>开源项目 · 在线演示</span><span data-en>Open source · Live demo</span>
+          </div>
+          <h1 id="title">
+            <span data-zh>把记忆变成<br><em>3D 小世界</em></span>
+            <span data-en>Memories<br><em>in 3D</em></span>
+          </h1>
+          <p class="lead">
+            <span data-zh>方寸根据你和 AI 助手聊过的事生成地形、建筑和物件。点开有标记的物件，就能回看相关记录。</span>
+            <span data-en>OpenWorld turns memories from your AI conversations into a world you can explore. Click a marked object to read the records linked to it.</span>
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#people"><span data-zh>认识八位岛主</span><span data-en>Meet the islanders</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+            <button id="grow" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>
+              <span data-zh>看它拼起来</span><span data-en>Watch it build</span>
+            </button>
+          </div>
+          <div class="weather-bar" id="weather-bar" hidden>
+            <div id="weather" role="group">
+              <button type="button" data-weather="sun"><svg aria-hidden="true"><use href="#i-sun"/></svg><span></span></button>
+              <button type="button" data-weather="cloud"><svg aria-hidden="true"><use href="#i-cloud"/></svg><span></span></button>
+              <button type="button" data-weather="rain"><svg aria-hidden="true"><use href="#i-rain"/></svg><span></span></button>
+              <button type="button" data-weather="wind"><svg aria-hidden="true"><use href="#i-wind"/></svg><span></span></button>
+              <button type="button" data-weather="snow"><svg aria-hidden="true"><use href="#i-snow"/></svg><span></span></button>
+            </div>
+            <button type="button" id="quick"><span></span><svg aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+        <div class="viewer" id="viewer">
+          <div class="stage" id="stage" aria-busy="true">
+            <video id="preview" preload="none" muted loop playsinline aria-hidden="true"></video>
+            <div id="scene" aria-hidden="true"></div>
+            <a class="annotation" id="note">
+              <svg viewBox="0 0 100 65" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M96 64C65 63 31 48 6 6"/>
+              </svg>
+              <span><b></b><svg aria-hidden="true"><use href="#external"/></svg></span>
+            </a>
+            <div id="turn" role="slider" tabindex="-1" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0" aria-describedby="drag-hint"></div>
+            <div id="pins"></div>
+            <noscript><a href="media/diver.mp4?v=070"><img src="media/diver.jpg?v=070" alt="播放海岛预览 · Play island preview"></a></noscript>
+          </div>
+          <div class="viewer-tools">
+            <div id="looks" role="group" hidden>
+              <button type="button" id="clay" aria-pressed="true"><span data-zh>黏土</span><span data-en>Clay</span></button>
+              <button type="button" id="ink" aria-pressed="false"><span data-zh>手绘</span><span data-en>Ink</span></button>
+            </div>
+            <span id="drag-hint">
+              <svg aria-hidden="true"><use href="#rotation"/></svg>
+              <span data-zh>左右拖动旋转</span><span data-en>Drag to rotate</span>
+            </span>
+            <span id="status" role="status"></span>
+            <button id="reset" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg><span data-zh>回正</span><span data-en>Reset</span></button>
+            <button id="pause" type="button" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="M7 4v16l12-8Z"/></svg>
+            </button>
+            <a id="open" hidden>
+              <span data-zh>走近看看</span><span data-en>Explore</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="collection">
+        <div class="caption">
+          <div class="story" aria-live="polite" aria-atomic="true">
+            <span class="number"><span data-zh>示例</span><span data-en>Demo</span> <b id="current">01</b> / 08</span>
+            <h2 id="person"></h2>
+            <p><button class="record-toggle" type="button" aria-expanded="false" aria-controls="story" id="record-toggle"><span data-zh>虚构示例背景</span><span data-en>About this fictional scene</span></button> <span id="story" hidden></span> <a id="below" hidden><svg aria-hidden="true"><use href="#i-below"/></svg><span data-zh>查看关联记录</span><span data-en>Related records</span><svg aria-hidden="true"><use href="#external"/></svg></a></p>
+          </div>
+          <div class="arrows">
+            <button id="prev" type="button"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <button id="next-world" type="button"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+        <div id="gallery" role="group"></div>
+      </div>
+    </section>
+
+    <section class="wrap islanders" id="people" aria-labelledby="people-title">
+      <div class="people-heading">
+        <h2 id="people-title"><span data-zh>一起来参观几位使用者的岛屿</span><span data-en>Whose island will you visit?</span></h2>
+        <p><span data-zh>八位虚构岛主。点一幅画像，就能走进这个人的世界。</span><span data-en>Eight fictional islanders. Pick a portrait to explore their world.</span></p>
+      </div>
+      <div class="portraits">
+        <a data-world="diver" href="worlds/diver.html?world=diver&amp;from=people">
+          <img src="media/portrait-diver.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>谭溪</span><span data-en>Tan Xi</span>
+            <small><span data-zh>潜水教练</span><span data-en>Diving instructor</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>正攒钱买下每天出海的那艘船。</span><span data-en>Saving up for her own dive boat.</span></p>
+        </a>
+        <a data-world="ranger" href="worlds/ranger.html?world=ranger&amp;from=people">
+          <img src="media/portrait-ranger.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>阿栎</span><span data-en>A Li</span>
+            <small><span data-zh>森林巡护员</span><span data-en>Forest ranger</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>想把四季的鸟鸣做成一本童书。</span><span data-en>Making a book of birdsong for kids.</span></p>
+        </a>
+        <a data-world="skier" href="worlds/skier.html?world=skier&amp;from=people">
+          <img src="media/portrait-skier.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>隋峰</span><span data-en>Sui Feng</span>
+            <small><span data-zh>后端工程师</span><span data-en>Software engineer</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>周五一下班，就赶去崇礼教单板。</span><span data-en>Teaches snowboarding on weekends.</span></p>
+        </a>
+        <a data-world="cafe" href="worlds/cafe.html?world=cafe&amp;from=people">
+          <img src="media/portrait-cafe.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>郑屿</span><span data-en>Zheng Yu</span>
+            <small><span data-zh>咖啡馆老板</span><span data-en>Café owner</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>九点才开店，早晨留给冲浪。</span><span data-en>Opens at nine so he can surf.</span></p>
+        </a>
+        <a data-world="gardener" href="worlds/gardener.html?world=gardener&amp;from=people">
+          <img src="media/portrait-gardener.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>何玉兰</span><span data-en>He Yulan</span>
+            <small><span data-zh>退休语文老师</span><span data-en>Retired teacher</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>院子里光是月季就种了四十多棵。</span><span data-en>Tends over forty rose bushes.</span></p>
+        </a>
+        <a data-world="runner" href="worlds/runner.html?world=runner&amp;from=people">
+          <img src="media/portrait-runner.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>俞晓雯</span><span data-en>Yu Xiaowen</span>
+            <small><span data-zh>急诊药师</span><span data-en>Pharmacist</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>每周六早上六点，带队绕西湖跑。</span><span data-en>Leads a sunrise run by West Lake.</span></p>
+        </a>
+        <a data-world="illustrator" href="worlds/illustrator.html?world=illustrator&amp;from=people">
+          <img src="media/portrait-illustrator.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>莫芷晴</span><span data-en>Mo Zhiqing</span>
+            <small><span data-zh>自由插画师</span><span data-en>Illustrator</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>家里的两只猫，都是漫画主角。</span><span data-en>Her cats star in her weekly comic.</span></p>
+        </a>
+        <a data-world="newmom" href="worlds/newmom.html?world=newmom&amp;from=people">
+          <img src="media/portrait-newmom.webp" width="552" height="552" loading="lazy" decoding="async" alt="">
+          <h3><span data-zh>罗佳宁</span><span data-en>Luo Jianing</span>
+            <small><span data-zh>产品设计师</span><span data-en>Product designer</span></small>
+            <svg aria-hidden="true"><use href="#next"/></svg>
+          </h3>
+          <p><span data-zh>每月三号，给女儿汤圆拍张照。</span><span data-en>Photographs her baby every month.</span></p>
+        </a>
+      </div>
+    </section>
+
+    <section class="guide" id="make" aria-labelledby="make-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow"><span data-zh>生成指南</span><span data-en>Make your own</span></p>
+          <h2 id="make-title"><span data-zh>你的岛会是什么样？</span><span data-en>What would your island look like?</span></h2>
+          <p data-zh>一件一直惦记的事，可能变成岛上的一栋小屋。点开它，还能读到自己当时的打算，还有后来走到了哪一步。</p>
+          <p data-en>Something you keep coming back to might become a small house on your island. Open it to rediscover your original plan and see how far you’ve come.</p>
+          <p data-zh>用自己的记录造岛，在电脑上就能完成。你来选哪些事可以放进岛里。想把风景分享给朋友，还能单独保存一份不带文字记录的网页。</p>
+          <p data-en>Choose which memories to include and build your island on your computer. To share the scenery with friends, save a separate page without your notes.</p>
+          <details>
+            <summary class="row"><span data-zh>打开以前保存的小清单</span><span data-en>Open previously saved notes</span></summary>
+            <p data-zh>在装有 Node.js 20 或更新版本的电脑上运行下面的命令。打开「带一件事上岛」，选择「导入小清单」。文件含明文，请自己保管。</p>
+            <p data-en>Run this on a computer with Node.js 20 or later. Add <code>?lang=en</code> to the local page address for English controls. Choose Bring a story → Import notes. Keep the plain-text file private.</p>
+            <div class="starter-command">
+              <code id="starter-line">npx <span>protocol-chaos-fangcun@0.8.0</span> <span>--first --open</span></code>
+              <button id="copy-starter" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span></button>
+            </div>
+          </details>
+        </div>
+        <div class="instructions">
+          <h3><span data-zh>用已有的记忆生成</span><span data-en>Use saved memories</span></h3>
+          <p data-zh>通过 <a href="https://github.com/chaos-xxl/protocol-chaos/blob/main/docs/README.zh-CN.md">Protocol Chaos</a>，方寸可以用你选中的记忆生成完整场景。把下面的指令发给能在电脑上运行命令的 AI 助手。需要 macOS 或 Linux 和 Node.js 20 或更新版本。</p>
+          <p data-en>Build a scene from the records you choose in <a href="https://github.com/chaos-xxl/protocol-chaos">Protocol Chaos</a>. Send the instructions below to an assistant that can run commands on your computer. Requires macOS or Linux and Node.js 20 or later.</p>
+          <blockquote id="prompt">
+            <span data-zh>请先读 https://github.com/<wbr>chaos-xxl/<wbr>openworld/<wbr>blob/main/<wbr>integrations/<wbr>skills/<wbr>openworld/<wbr>SKILL.md 里的说明。如需安装，先预演，等我确认。运行 <code>npx protocol-chaos-fangcun@latest guide</code>，只用我同意的记录。先问我想用打开就能看的私人页，还是另存配套记录。请把风景页和含文字的文件分清楚。</span>
+            <span data-en>Read https://github.com/<wbr>chaos-xxl/<wbr>openworld/<wbr>blob/main/<wbr>integrations/<wbr>skills/<wbr>openworld/<wbr>SKILL.md first. If setup is needed, show me a dry run and wait for my approval. Run <code>npx protocol-chaos-fangcun@latest guide</code>. Use only records I approve. Ask whether to include them in a private page or keep them in a separate file. Show me which files contain text.</span>
+          </blockquote>
+          <div class="actions">
+            <button class="button primary" id="copy-prompt" type="button">
+              <svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite"></span>
+            </button>
+            <a data-zh class="text-link" href="https://github.com/chaos-xxl/openworld/blob/main/docs/README.zh-CN.md#你自己的世界" target="_blank" rel="noopener">
+              查看使用说明<svg aria-hidden="true"><use href="#external"/></svg>
+            </a>
+            <a data-en class="text-link" href="https://github.com/chaos-xxl/openworld#your-own-world" target="_blank" rel="noopener">
+              Read the guide<svg aria-hidden="true"><use href="#external"/></svg>
+            </a>
+          </div>
+          <p class="small"><span data-zh>私人页和配套文件都含明文，请勿转发。助手读到的内容可能会交给模型服务商处理。</span><span data-en>Keep private pages and notes files to yourself. They contain unencrypted text. Your assistant may send what it reads to its model provider.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split" id="join" aria-labelledby="join-title">
+      <div>
+        <p class="eyebrow"><span data-zh>一起共创</span><span data-en>Contribute</span></p>
+        <h2 id="join-title"><span data-zh>一起把世界做得更生动</span><span data-en>Help these worlds feel alive</span></h2>
+        <p data-zh>屋顶的瓦、林间的树和浅海的光纹都由代码生成，再交给 three.js 渲染。项目还很早期，欢迎画一棵树、写一段水波，或告诉我们，你的生活里还缺哪一种风景。</p>
+        <p data-en>Code draws the roof tiles, trees and ripples of light on the seabed. The scene runs in real time with three.js. It’s early days. Help us build a tree, animate a wave or tell us what’s missing from your corner of the world.</p>
+        <div class="actions">
+          <a class="button dark" href="https://github.com/chaos-xxl/openworld" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>Star on GitHub</a>
+          <a class="text-link" href="https://github.com/chaos-xxl/openworld/issues/new?template=mobile.md" target="_blank" rel="noopener">
+            <span data-zh>反馈手机体验</span><span data-en>Share mobile feedback</span><svg aria-hidden="true"><use href="#external"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="resources">
+        <a class="row" href="https://www.npmjs.com/package/protocol-chaos-fangcun" target="_blank" rel="noopener">
+          <span data-zh>在 npm 查看方寸</span><span data-en>OpenWorld on npm</span><svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a class="row" href="https://github.com/chaos-xxl/openworld/tree/main/fangcun" target="_blank" rel="noopener">
+          <span data-zh>从哪里开始贡献代码</span><span data-en>Explore the source</span><svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <a class="row" href="https://github.com/chaos-xxl/openworld/blob/main/fangcun/user/COMPOSE.md" target="_blank" rel="noopener">
+          <span data-zh>世界的生成规则</span><span data-en>How the generator works</span><svg aria-hidden="true"><use href="#external"/></svg>
+        </a>
+        <details>
+          <summary class="row"><span data-zh>在本地运行示例</span><span data-en>Run the examples locally</span></summary>
+          <pre>git clone https://github.com/chaos-xxl/openworld
+cd openworld
+npm ci --prefix fangcun/viewer
+node fangcun/user/serve.mjs</pre>
+          <p data-zh>打开 <code>http://127.0.0.1:5176/b/?world=diver</code> 就能看海岛。把 <code>diver</code> 换成 <code>ranger</code> 看森林，换成 <code>newmom</code> 看有宝宝的家。</p>
+          <p data-en>Open <code>http://127.0.0.1:5176/b/?world=diver&amp;lang=en</code> for the island. Change <code>diver</code> to <code>ranger</code> for the forest or <code>newmom</code> for the family home.</p>
+        </details>
+        <details>
+          <summary class="row"><span data-zh>项目进展与下一步</span><span data-en>Project history and plans</span></summary>
+          <dl>
+            <dt>0.1</dt><dd data-zh>三件大事各占一块地。</dd><dd data-en>Three stories, each with its own plot.</dd>
+            <dt>0.2</dt><dd data-zh>三块地合为一个世界，最大的事决定地形。</dd><dd data-en>One connected landscape shaped by the biggest story.</dd>
+            <dt>0.3</dt><dd data-zh>助手能从你记录的事情生成世界。</dd><dd data-en>Assistants can build from your own records.</dd>
+            <dt>0.4</dt><dd data-zh>离线网页可以旋转、听环境声、保存分享卡。</dd><dd data-en>An offline page with rotation, ambient sound and share cards.</dd>
+            <dt>0.5</dt><dd data-zh>海底光纹、沿岸浪花和林谷让小世界动起来。</dd><dd data-en>Light on the seabed, waves on the shore and a forest valley.</dd>
+            <dt>0.6</dt><dd data-zh>切换黏土和手绘，沿着红点走近物件，读它背后的故事。</dd><dd data-en>Switch from clay to ink. Follow a red dot into the story behind an object.</dd>
+            <dt>0.7</dt><dd data-zh>海水沿岩阶落进雾里。下场雨，吹阵风，沿着眼前的事情走进岛下的书房。</dd><dd data-en>Water spills over the rocks into mist. Make it rain, send a gust and follow a story into a hidden study.</dd>
+            <dt>0.8</dt><dd data-zh>用一条记录试用预置场景，保存清单后可以再次导入。</dd><dd data-en>Try a preset scene with one note. Save your notes and import them again.</dd>
+            <dt data-zh>接下来</dt><dt data-en>Next</dt><dd data-zh>增加地形与物件，打磨光影和动画，邀请更多人试用。</dd><dd data-en>More landscapes and objects, finer light and motion, and feedback from people trying it out.</dd>
+          </dl>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="credits">
+      <p><span data-zh>八个样例的人物与故事均为虚构。方寸可以读取 <a href="https://github.com/chaos-xxl/protocol-chaos/blob/main/docs/README.zh-CN.md">Protocol Chaos</a> 里选出的记录，用 three.js 绘制场景。</span><span data-en>All eight stories are fictional. OpenWorld can draw records you select in <a href="https://github.com/chaos-xxl/protocol-chaos">Protocol Chaos</a> using three.js.</span></p>
+      <p><span data-zh>手绘的墨线和纸纹移植自</span><span data-en>Ink and paper rendering adapted from</span> <a href="https://littlecity.io/">Little City</a> · <a href="https://github.com/yaoderek/littlecity.io">Derek Yao <span data-zh>及贡献者</span><span data-en>and contributors</span></a> · <a href="NOTICE.txt"><span data-zh>MIT 许可</span><span data-en>MIT license</span></a></p>
+    </div>
+    <a href="#top"><span data-zh>回到顶部</span><span data-en>Back to top</span><svg aria-hidden="true"><use href="#next"/></svg></a>
+  </footer>
+</body>
+</html>
