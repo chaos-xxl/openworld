@@ -1,0 +1,30 @@
+name: OpenWorld
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: fangcun/viewer/package-lock.json
+      - run: npm ci --prefix fangcun/viewer --ignore-scripts
+      - run: npm test
+      - run: npm run build:site
+      - name: Install the standalone CLI and generate the fictional example
+        run: |
+          npm pack ./fangcun/user --pack-destination "$RUNNER_TEMP"
+          npm install --prefix "$RUNNER_TEMP/check" --ignore-scripts "$RUNNER_TEMP"/protocol-chaos-fangcun-*.tgz
+          "$RUNNER_TEMP/check/node_modules/.bin/fangcun" --input examples/photo.json --private --captions --out "$RUNNER_TEMP/photo.html"
+          test -s "$RUNNER_TEMP/photo.private.html"
+          test -s "$RUNNER_TEMP/photo.html"

@@ -2,20 +2,20 @@
 
 OpenWorld is an open-source tool that turns memories from your AI conversations into a 3D world. Your records shape the terrain, buildings and objects. Click a marked object to read its linked records.
 
-**[Explore eight worlds](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=en#people)** · [Build your own](../README.md#your-own-world) · [中文](#中文)
+**[Explore eight worlds](https://chaos-xxl.github.io/openworld/?world=diver&lang=en#people)** · [Build your own](../README.md#your-own-world) · [中文](#中文)
 
 In the demo, pick a portrait and click a marked building or object to see the records behind it. All eight people are fictional. You can also run the [sample datasets](user/examples/README.md) locally.
 
-[Protocol Chaos](../README.md#protocol-chaos-in-detail) keeps records from different conversations together on your computer or server. You decide which records OpenWorld can use. It renders the scene with three.js and saves it as an offline web page.
+[Protocol Chaos](https://github.com/chaos-xxl/protocol-chaos) keeps records from different conversations together on your computer or server. You decide which records OpenWorld can use. It renders the scene with three.js and saves it as an offline web page.
 
 ### Run it
 
 The examples require Node.js 20 or later. No account or API key is needed.
 
 ```sh
-git clone https://github.com/chaos-xxl/protocol-chaos
-cd protocol-chaos
-npm install --prefix fangcun/viewer
+git clone https://github.com/chaos-xxl/openworld
+cd openworld
+npm ci --prefix fangcun/viewer
 node fangcun/user/serve.mjs
 ```
 
@@ -25,7 +25,7 @@ Open `http://127.0.0.1:5176/b/?world=diver&style=paper&lang=en` for the hand-dra
 
 Try `http://127.0.0.1:5176/b/?world=diver&lang=en`. Click **Make it rain**, then **Send a gust**. Watch the boat lean into the waves while the rain slants sideways. Open the weather menu and press **Hold for sun** to compare the same view.
 
-In `?world=ranger&lang=en` choose **Past stories**. Follow the ranger’s recordings into a study under the forest, then down to the crystal cave and the deepest chamber. These tours use fictional records. The local sample text is in Chinese. The [online tours](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=en#people) include English captions.
+In `?world=ranger&lang=en` choose **Past stories**. Follow the ranger’s recordings into a study under the forest, then down to the crystal cave and the deepest chamber. These tours use fictional records. The local sample text is in Chinese. The [online tours](https://chaos-xxl.github.io/openworld/?world=diver&lang=en#people) include English captions.
 
 ### Use your own records
 
@@ -60,7 +60,7 @@ Thanks to [Derek Yao](https://github.com/yaoderek), [Nano-AI](https://github.com
 - The prop library: more buildings, trees, furniture and landmarks, and finer ones
 - Performance on phones, picking small objects by touch and a photo mode
 
-[Try the mobile tour](https://github.com/chaos-xxl/protocol-chaos/issues/6), or open an issue or a pull request. Before a pull request, look at the eight people from four directions (`?az=0`, `90`, `180`, `270`) and check that the motion stays at 60 frames. Use fictional data only: no real names, companies or brands. Working with a coding agent? Point it to [AGENTS.md](AGENTS.md): the rules, how to check its work, and what it must not read.
+[Try the mobile tour](https://github.com/chaos-xxl/openworld/issues/new?template=mobile.md), or open an issue or a pull request. Before a pull request, look at the eight people from four directions (`?az=0`, `90`, `180`, `270`) and check that the motion stays at 60 frames. Use fictional data only: no real names, companies or brands. Working with a coding agent? Point it to [AGENTS.md](AGENTS.md): the rules, how to check its work, and what it must not read.
 
 `viewer/` supplies three.js and esbuild to the code above. Its own page is left from an earlier experiment that showed a Blender-baked scene; the files it needs are not in the repository.
 
@@ -70,11 +70,11 @@ Thanks to [Derek Yao](https://github.com/yaoderek), [Nano-AI](https://github.com
 
 方寸（OpenWorld）把你和 AI 助手聊过的事变成一个可以探索的 3D 小世界。记录的内容和数量决定地形、建筑和物件。点击有标记的物件，可以查看相关记录。
 
-**[在线探索八个世界](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=zh#people)** · [生成自己的世界](../docs/README.zh-CN.md#你自己的世界)
+**[在线探索八个世界](https://chaos-xxl.github.io/openworld/?world=diver&lang=zh#people)** · [生成自己的世界](../docs/README.zh-CN.md#你自己的世界)
 
 点一幅画像，进入这位虚构人物的世界。点开有标记的建筑或物件，就能看到相关记录。你也可以在本机运行这[八组虚构数据](user/examples/README.md)。
 
-[混沌协议](../docs/README.zh-CN.md#protocol-chaos-详解)把不同对话中与同一件事有关的记录保存在你的电脑或服务器上。你来决定哪些记录可以用于生成场景。方寸用 three.js 在本机绘制，生成一个可离线打开的网页。
+[混沌协议](https://github.com/chaos-xxl/protocol-chaos/blob/main/docs/README.zh-CN.md)把不同对话中与同一件事有关的记录保存在你的电脑或服务器上。你来决定哪些记录可以用于生成场景。方寸用 three.js 在本机绘制，生成一个可离线打开的网页。
 
 **从源码跑起来。** 准备好 Node.js 20 或更新版本，运行[上面的四行命令](#run-it)，然后打开 `http://127.0.0.1:5176/b/?world=runner`，换成 `cafe`、`skier`、`gardener`、`diver`、`newmom`、`illustrator`、`ranger` 就是另外几个人。拖动可以转，双击回正面，右上角能开环境声。
 
@@ -90,4 +90,4 @@ Thanks to [Derek Yao](https://github.com/yaoderek), [Nano-AI](https://github.com
 
 **手绘画法**　感谢 [Derek Yao](https://github.com/yaoderek)、[Nano-AI](https://github.com/Nano-AI) 和 [Little City](https://littlecity.io/) 的贡献者公开[渲染代码](https://github.com/yaoderek/littlecity.io/tree/687cfec8f49414cb1d8a67d303015a98129e5aed/src/render)。我们把描边、排线、水面笔触和纸纹[移植到方寸](user/b/littleCity.js)，沿用方寸的几何体、相机和 18 秒循环。[MIT 许可全文](user/NOTICE#L49-L75)随代码保留在离线网页里。
 
-**最需要帮忙的：** 地形和水、光和材质、动画、物件库、手机上的性能和交互。规则在 [`user/COMPOSE.md`](user/COMPOSE.md)，开发说明在 [`user/DEVELOP.md`](user/DEVELOP.md)。可以先[试试手机上的方寸](https://github.com/chaos-xxl/protocol-chaos/issues/6)，提 issue、发 PR 都欢迎；提 PR 前请把八个人从四个方向看一遍，保持 60 帧，只用虚构的数据。
+**最需要帮忙的：** 地形和水、光和材质、动画、物件库、手机上的性能和交互。规则在 [`user/COMPOSE.md`](user/COMPOSE.md)，开发说明在 [`user/DEVELOP.md`](user/DEVELOP.md)。可以先[试试手机上的方寸](https://github.com/chaos-xxl/openworld/issues/new?template=mobile.md)，提 issue、发 PR 都欢迎；提 PR 前请把八个人从四个方向看一遍，保持 60 帧，只用虚构的数据。

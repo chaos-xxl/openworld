@@ -1,0 +1,14 @@
+{
+  "name": "openworld-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node fangcun/user/build.mjs",
+    "build:site": "npm run build && node scripts/build-site.mjs",
+    "test": "npm run build && node --test fangcun/user/test/*.test.mjs fangcun/desktop/boot.test.mjs scripts/*.test.mjs",
+    "pack:cli": "npm pack ./fangcun/user"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -3,33 +3,12 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { drawingWorld, storiesFor } from '../core/stories.js';
-import { landmarkNames } from '../core/world.js';
-import { checkItemSource } from '../core/check.js';
+import { samples } from './samples.mjs';
 
 const out = process.argv[2];
 if (!/\.html$/i.test(out || '')) throw new Error('用法：node examples/preview.mjs <输出文件.html>');
 const from = f => new URL(f, import.meta.url);
 const read = f => readFileSync(from(f), 'utf8');
-const samples = {};
-const trails = JSON.parse(read('trails.json'));
-const guides = JSON.parse(read('keepsakes.json'));
-for (const example of ['cafe', 'diver', 'ranger', 'illustrator', 'gardener', 'newmom', 'skier', 'runner']) {
-  const raw = JSON.parse(read(example + '/world.json'));
-  if (raw.source?.fictional !== true) throw new Error('样例没有虚构标记：' + example);
-  const world = drawingWorld(raw), items = {};
-  for (const name of landmarkNames(world)) {
-    if (!/^[a-z0-9_]+$/.test(name)) throw new Error('请检查地标名');
-    const src = read(example + '/user/items/' + name + '.js');
-    if (checkItemSource(src).length) throw new Error('请检查地标：' + name);
-    items[name] = src;
-  }
-  const past = [];
-  const stories = storiesFor(raw, JSON.parse(read(example + '/matters.json')), {
-    details: true, trail: trails[example], guide: guides[example], past,
-  });
-  samples[example] = { world, example, items, stories, past };
-}
 execFileSync(process.execPath, [fileURLToPath(from('../build.mjs'))], { stdio: 'inherit' });
 const code = read('../dist/fangcun.js').replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const data = JSON.stringify(samples).replace(/</g, '\\u003c');

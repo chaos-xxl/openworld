@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方寸 · 八位岛主 · OpenWorld</title>
+  <link rel="stylesheet" href="viewer.css?v=islanders1">
+</head>
+<body>
+  <a id="project" href="https://github.com/chaos-xxl/openworld" target="_blank" rel="noopener noreferrer" aria-label="Star on GitHub">
+    <span><span>Star on </span>GitHub</span>
+  </a>
+  <a id="islanders" href="../?world=cafe#people">八位岛主 · Meet the islanders →</a>
+  <script>
+    // Old bookmarks now land on the homepage portraits. Only carry display settings.
+    const query = new URLSearchParams(location.search);
+    const target = new URL(document.getElementById('islanders').href);
+    const allowed = {
+      world: ['diver', 'ranger', 'skier', 'cafe', 'gardener', 'runner', 'illustrator', 'newmom'],
+      lang: ['zh', 'en'], style: ['paper', 'soft'], weather: ['sun', 'cloud', 'rain', 'wind', 'snow'],
+    };
+    for (const [key, values] of Object.entries(allowed)) {
+      if (values.includes(query.get(key))) target.searchParams.set(key, query.get(key));
+    }
+    const strength = Number(query.get('strength'));
+    if (strength >= .16 && strength < 1) target.searchParams.set('strength', strength);
+    location.replace(target.href);
+  </script>
+</body>
+</html>

@@ -4,13 +4,13 @@
 
 ## Eight people, eight worlds
 
-[Explore the worlds of eight fictional islanders](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=en#people). Pick a portrait, then click a marked object to see the records behind it.
+[Explore the worlds of eight fictional islanders](https://chaos-xxl.github.io/openworld/?world=diver&lang=en#people). Pick a portrait, then click a marked object to see the records behind it.
 
 OpenWorld groups related records and builds a landscape from the content and size of each group. The table compares three of the [eight sample datasets](../fangcun/user/examples/README.md) with the terrain, buildings and objects they produced. Click a picture to explore the scene.
 
 <table>
 <tr>
-<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/protocol-chaos/worlds/newmom.html?world=newmom&amp;lang=en&amp;from=people"><img src="media/worlds/newmom.jpg" width="100%" alt="A family house with a yard. Its front is cut open, showing six rooms."></a></td>
+<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/openworld/worlds/newmom.html?world=newmom&amp;lang=en&amp;from=people"><img src="media/worlds/newmom.jpg" width="100%" alt="A family house with a yard. Its front is cut open, showing six rooms."></a></td>
 <td valign="top">
 
 **A family house.** A product designer with a nine-month-old daughter.
@@ -23,7 +23,7 @@ OpenWorld groups related records and builds a landscape from the content and siz
 </td>
 </tr>
 <tr>
-<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/protocol-chaos/worlds/cafe.html?world=cafe&amp;lang=en&amp;from=people"><img src="media/worlds/cafe.jpg" width="100%" alt="A harbour town: three buildings along a stone quay, and the sea in front with a temple on a rock."></a></td>
+<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/openworld/worlds/cafe.html?world=cafe&amp;lang=en&amp;from=people"><img src="media/worlds/cafe.jpg" width="100%" alt="A harbour town: three buildings along a stone quay, and the sea in front with a temple on a rock."></a></td>
 <td valign="top">
 
 **A harbour town.** He runs a café, roasts his own beans and surfs before opening.
@@ -36,7 +36,7 @@ OpenWorld groups related records and builds a landscape from the content and siz
 </td>
 </tr>
 <tr>
-<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/protocol-chaos/worlds/skier.html?world=skier&amp;lang=en&amp;from=people"><img src="media/worlds/skier.jpg" width="100%" alt="A snowy mountain with pine forest, a chairlift and a lake at its foot."></a></td>
+<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/openworld/worlds/skier.html?world=skier&amp;lang=en&amp;from=people"><img src="media/worlds/skier.jpg" width="100%" alt="A snowy mountain with pine forest, a chairlift and a lake at its foot."></a></td>
 <td valign="top">
 
 **A snowy mountain.** A software engineer who spends every winter weekend teaching snowboarding.
@@ -52,7 +52,7 @@ OpenWorld groups related records and builds a landscape from the content and siz
 
 <p align="center"><img src="media/turn-family-house.jpg" width="100%" alt="The family house seen from the front, the right, the back and the left."></p>
 
-<p align="center"><sub>The family house from the front, the right, the back and the left. On the <a href="https://chaos-xxl.github.io/protocol-chaos/?world=newmom&amp;lang=en">live page</a>, drag to turn a world and switch on its sound.</sub></p>
+<p align="center"><sub>The family house from the front, the right, the back and the left. On the <a href="https://chaos-xxl.github.io/openworld/?world=newmom&amp;lang=en">live page</a>, drag to turn a world and switch on its sound.</sub></p>
 
 ## How it works
 
@@ -73,7 +73,7 @@ People tell their assistants about trips, renovations, a new job, a child, a tra
 - **Answer first, record after.** An assistant answers you, then records what changed. An organizer folds the recorded words into the matters later, so the next conversation, in the same assistant or another, starts from where things stand.
 - **The repository is yours.** It is a file on your computer, or on your own server when several computers share it. Protocol Chaos runs no service of its own.
 
-Any MCP client can take part. The [specification](../PROTOCOL.md) defines the records and operations, and the [conformance tests](../conformance/README.md) check any server against it.
+Any MCP client can take part. The [specification](https://github.com/chaos-xxl/protocol-chaos/blob/main/PROTOCOL.md) defines the records and operations, and the [conformance tests](https://github.com/chaos-xxl/protocol-chaos/blob/main/conformance/README.md) check any server against it.
 
 This is part of the designer's repository, the one the family house grew from. Each number counts a matter together with all its parts.
 
@@ -121,13 +121,13 @@ The full rules, including what the other two matters become in each place, are i
 No accounts and no API keys. Requires Node.js 20 or later.
 
 ~~~sh
-git clone https://github.com/chaos-xxl/protocol-chaos
-cd protocol-chaos
-npm install --prefix fangcun/viewer
+git clone https://github.com/chaos-xxl/openworld
+cd openworld
+npm ci --prefix fangcun/viewer
 node fangcun/user/serve.mjs
 ~~~
 
-With the local server running, open `http://127.0.0.1:5176/b/?world=diver&style=paper&lang=en`. Click a marked object to see its records. Switch between Ink and Clay to compare the same view. Local sample records are in Chinese. The [online demo](https://chaos-xxl.github.io/protocol-chaos/worlds/diver.html?world=diver&lang=en) has English captions.
+With the local server running, open `http://127.0.0.1:5176/b/?world=diver&style=paper&lang=en`. Click a marked object to see its records. Switch between Ink and Clay to compare the same view. Local sample records are in Chinese. The [online demo](https://chaos-xxl.github.io/openworld/worlds/diver.html?world=diver&lang=en) has English captions.
 
 Drag to turn a world, double-click to return to the front, or choose Hide UI to hide the dots and captions. [More examples and controls](../fangcun/README.md#run-it).
 
@@ -143,8 +143,8 @@ Drag to turn a world, double-click to return to the front, or choose Hide UI to 
 | **Props** | Sixty-odd procedural buildings, trees, furniture and landmarks; more of them, and finer |
 | **Phones and interaction** | Smoother zooming, easier selection of small objects and a photo mode |
 
-**How to start.** Run the eight worlds, pick one and look at it from four sides (`?world=cafe&az=0`, `90`, `180`, `270`). Whatever bothers you most is a good place to begin, or take one of the [mobile tests](https://github.com/chaos-xxl/protocol-chaos/issues/6). The code is plain JavaScript, with three.js as its only runtime library: one file per landform in [fangcun/user/core/land/](../fangcun/user/core/land/) (the hill town is in [core/place/](../fangcun/user/core/place/)), the props in [library.js](../fangcun/user/core/library.js), and the renderer, motion and sound in [fangcun/user/b/](../fangcun/user/b/). Before a pull request, look at the eight people from four directions, check that the motion stays at 60 frames, and use fictional data only.
+**How to start.** Run the eight worlds, pick one and look at it from four sides (`?world=cafe&az=0`, `90`, `180`, `270`). Whatever bothers you most is a good place to begin, or take one of the [mobile tests](https://github.com/chaos-xxl/openworld/issues/new?template=mobile.md). The code is plain JavaScript, with three.js as its only runtime library: one file per landform in [fangcun/user/core/land/](../fangcun/user/core/land/) (the hill town is in [core/place/](../fangcun/user/core/place/)), the props in [library.js](../fangcun/user/core/library.js), and the renderer, motion and sound in [fangcun/user/b/](../fangcun/user/b/). Before a pull request, look at the eight people from four directions, check that the motion stays at 60 frames, and use fictional data only.
 
-**The protocol welcomes help too.** Cases from real use where it falls short, implementations in other languages (the conformance suite tells you when yours is right), setup for more assistants (each one is an object in [server/install.mjs](../server/install.mjs)), and real-session checks of an assistant you use.
+**The protocol welcomes help too.** Cases from real use where it falls short, implementations in other languages (the conformance suite tells you when yours is right), setup for more assistants (each one is an object in [server/install.mjs](https://github.com/chaos-xxl/protocol-chaos/blob/main/server/install.mjs)), and real-session checks of an assistant you use.
 
-**Where to talk.** [Discussions](https://github.com/chaos-xxl/protocol-chaos/discussions) for questions and ideas, [issues](https://github.com/chaos-xxl/protocol-chaos/issues) for bugs and proposals, and a private report for security problems, as [SECURITY.md](../SECURITY.md) describes. [CONTRIBUTING.md](../CONTRIBUTING.md) explains how changes are decided.
+**Where to talk.** [Ask a question, suggest an idea or report a bug](https://github.com/chaos-xxl/openworld/issues). For private reports, see [SECURITY.md](../SECURITY.md). Read [CONTRIBUTING.md](../CONTRIBUTING.md) before a pull request.

@@ -14,23 +14,23 @@
 | `user/core/tones.js`、`land/dress.js` | 楼 |
 | `user/b/main.js` | 渲染：光、影子、后期 |
 | `user/b/life.js`、`sound.js` | 动画；环境声 |
-| `user/examples/` | 七个虚构的人：runner、cafe、skier、gardener、diver、newmom、illustrator |
+| `user/examples/` | 八个虚构的人：runner、cafe、skier、gardener、diver、newmom、illustrator、ranger |
 
 ## 规则
 
 1. 动画只取决于 `b/life.js` 里 update 传进来的时间 t，是固定的循环。不用 `Math.random`、`Date.now`、`performance.now`。要随机，builder 里用 `ctx.rand('名字')`，`life.js` 里用 `R(i, k)`。同一份数据每次长得一样。
 2. 世界里不放文字，不显示进度和状态；时间过去它不变，没有昼夜和季节。
 3. 不加新依赖（three.js 自带的 `examples/jsm` 可以用），不加图片、模型、音频文件。
-4. 七个世界在近几年的 Mac 上保持 60 帧：不在每一帧里新建对象，三角形不要成倍地涨。
+4. 八个世界在近几年的 Mac 上保持 60 帧：不在每一帧里新建对象，三角形不要成倍地涨。
 5. 四个方向（`?az=0`、`90`、`180`、`270`）都要好看，背面和左面也一样。
 6. 只用虚构的数据。
 7. 一单只做一件事，不顺手重构别的。代码注释照现有的写法用中文。
-8. 不动协议那边的代码：`server/`、`conformance/`、`PROTOCOL.md`、`integrations/`。
+8. 方寸在 `chaos-xxl/openworld` 独立维护。协议实现和适配器由 `chaos-xxl/protocol-chaos` 维护。改方寸生成指南时，核对 `integrations/skills/openworld/references/JUDGE.md` 和 `fangcun/user/JUDGE.md` 逐字一致。
 
 ## 隐私边界
 
 - `~/.protocol-chaos/` 是用户自己的数据：他自己的世界、事情快照、公司标志这类。不要读取、列出或搜索它；在仓库里找文件时也要把它排除掉。
-- 打开页面时，网址里永远带 `?world=` 加七个人之一的名字。不要打开不带 `?world=` 的 `/b/` 或 `/a/`，也不要用 `?auto=1`，那些会读用户自己的数据。
+- 打开页面时，网址里永远带 `?world=` 加八个人之一的名字。不要打开不带 `?world=` 的 `/b/` 或 `/a/`，也不要用 `?auto=1`，那些会读用户自己的数据。
 - 只在这个仓库里找文件，不要搜整个用户目录。
 
 ## 怎么看效果

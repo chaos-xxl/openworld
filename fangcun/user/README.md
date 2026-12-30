@@ -4,7 +4,7 @@
 
 OpenWorld (方寸) turns the things you tell your assistant into a tiny 3D world you can explore offline.
 
-[在线体验](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=zh#people) · [生成自己的世界](https://github.com/chaos-xxl/protocol-chaos/blob/main/docs/README.zh-CN.md#你自己的世界) · [Live demo](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=en#people) · [Build your world](https://github.com/chaos-xxl/protocol-chaos#your-own-world)
+[在线体验](https://chaos-xxl.github.io/openworld/?world=diver&lang=zh#people) · [生成自己的世界](https://github.com/chaos-xxl/openworld/blob/main/docs/README.zh-CN.md#你自己的世界) · [Live demo](https://chaos-xxl.github.io/openworld/?world=diver&lang=en#people) · [Build your world](https://github.com/chaos-xxl/openworld#your-own-world)
 
 ## 在线体验 · Live demo
 
@@ -12,9 +12,23 @@ OpenWorld (方寸) turns the things you tell your assistant into a tiny 3D world
 
 Choose one of eight fictional islanders. Click their portrait to explore the scene, then select a marked object to read its records. You don’t need to install anything, sign in or share your own records.
 
+## Start with one memory · 从一件事开始
+
+Node.js 20+ · No account or memory server required. 用文字清单就能生成私人页，`notes.json` 只放自己同意展示的字段。
+
+~~~json
+{"notes":[{"id":"photo-1","title":"给爸妈拍一张海边合影","item":"camera","caption":"周日去海边，带上爸爸的老相机。"}]}
+~~~
+
+~~~sh
+npx protocol-chaos-fangcun@latest --input notes.json --private --captions --out photo.html
+~~~
+
+Open `photo.private.html` to read the note. `photo.html` contains the scenery. Use a new output name for each experiment. 如有同名文件，请先换个名字。私人页含明文，只在本人设备上打开。
+
 ## Build from your memories
 
-From the source checkout, ask your assistant to follow [the guide](JUDGE.md). With your permission, `node fangcun/user/fangcun.mjs --private` makes a private page with readable titles and a separate scenery page. Add `--summaries` only if you want to include existing progress notes. Keep `*.private.html` and `*.local.json` private. They contain unencrypted text. The eight sample tours are scripted. For English controls, append `?lang=en` to the page URL. Your own notes stay in their original language.
+From the source checkout, ask your assistant to follow [the guide](https://github.com/chaos-xxl/openworld/blob/main/fangcun/user/JUDGE.md). With your permission, `node fangcun/user/fangcun.mjs --private` makes a private page with readable titles and a separate scenery page. Add `--summaries` only if you want to include existing progress notes. Keep `*.private.html` and `*.local.json` private. They contain unencrypted text. The eight sample tours are scripted. For English controls, append `?lang=en` to the page URL. Your own notes stay in their original language.
 
 ## 它是什么
 
@@ -28,10 +42,10 @@ From the source checkout, ask your assistant to follow [the guide](JUDGE.md). Wi
 
 ## 在源码仓库里试用
 
-也可以从 [GitHub](https://github.com/chaos-xxl/protocol-chaos) 下载源码，在仓库根目录运行下面的命令，用浏览器打开生成的网页。使用 npm 生成自己的世界可以跳过这一步。
+也可以从 [GitHub](https://github.com/chaos-xxl/openworld) 下载源码，在仓库根目录运行下面的命令，用浏览器打开生成的网页。使用 npm 生成自己的世界可以跳过这一步。
 
 ```sh
-npm install --prefix fangcun/viewer
+npm ci --prefix fangcun/viewer
 node fangcun/user/examples/preview.mjs /tmp/fangcun-examples.html
 ```
 
@@ -41,13 +55,13 @@ node fangcun/user/examples/preview.mjs /tmp/fangcun-examples.html
 
 切到「森林邮站」，点「岛下往事」。跟着林间的录音到地下书房，在桌上找一张没拼完的地图。顺着图注再走几步，到最深的石室时，岩层会再展开一层。
 
-想把风景放在电脑或手机上，可以导出 `.island`。它只带风景与物件，个人文字需另选文件。[桌面、手机组件和助手预览](../desktop/README.md)有各自的构建步骤。
+想把风景放在电脑或手机上，可以导出 `.island`。它只带风景与物件，个人文字需另选文件。[桌面、手机组件和助手预览](https://github.com/chaos-xxl/openworld/blob/main/fangcun/desktop/README.md)有各自的构建步骤。
 
 ## 用事情库生成完整世界
 
 这条路径需要 Node.js 20 或更新的版本，并且你的助手（Codex、Claude、Hermes、Kiro 等）连着 Protocol Chaos 的 MCP 服务。
 
-可以直接跟助手说「看看我的小世界。把我选的事情标题留在本机，生成私人版和风景版。」让它先读[这份说明](JUDGE.md)，导出只读快照，选地形和物件。它不用往事情库写任何东西。
+可以直接跟助手说「看看我的小世界。把我选的事情标题留在本机，生成私人版和风景版。」让它先读[这份说明](https://github.com/chaos-xxl/openworld/blob/main/fangcun/user/JUDGE.md)，导出只读快照，选地形和物件。它不用往事情库写任何东西。
 
 在仓库根目录运行以下命令，打开私人版。只想先生成文件时去掉 `--open`。
 
@@ -111,4 +125,4 @@ npx protocol-chaos-fangcun item <地标物件.js>
 
 方寸使用 Apache-2.0。手绘模式把 [Derek Yao](https://github.com/yaoderek) 和贡献者在 [Little City](https://littlecity.io/) 中的[描边、排线、水面笔触和纸纹代码](https://github.com/yaoderek/littlecity.io/tree/687cfec8f49414cb1d8a67d303015a98129e5aed/src/render)移植到方寸的场景中。感谢他们开放源码。
 
-网页打包了 three.js，像素画法借鉴了 Pixel Plays 的着色规则。三者均使用 MIT 许可，版权和许可全文见 [NOTICE](https://github.com/chaos-xxl/protocol-chaos/blob/main/fangcun/user/NOTICE)。
+网页打包了 three.js，像素画法借鉴了 Pixel Plays 的着色规则。三者均使用 MIT 许可，版权和许可全文见 [NOTICE](https://github.com/chaos-xxl/openworld/blob/main/fangcun/user/NOTICE)。

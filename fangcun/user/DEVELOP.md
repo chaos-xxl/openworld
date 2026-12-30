@@ -31,15 +31,15 @@
 ## 跑法
 
 ```
-node fangcun/user/a/cli.mjs
-node fangcun/user/a/cli.mjs item ~/.protocol-chaos/fangcun/user/items/ruins_of_st_paul.js
+node fangcun/user/a/cli.mjs --world fangcun/user/examples/diver/world.json --items fangcun/user/examples/diver/user/items --out /tmp/openworld-diver
+node fangcun/user/a/cli.mjs item fangcun/user/examples/diver/user/items/chocolate_hills.js --out /tmp/openworld-item
 node fangcun/user/a/cli.mjs materials
 node fangcun/user/serve.mjs
 ```
 
-第一条把整个世界画成 `~/.protocol-chaos/fangcun/user/a.png`（另有 2 倍、3 倍）。第四条起服务后打开 http://127.0.0.1:5176/a/ 和 http://127.0.0.1:5176/b/ 。
+前三条只用公开虚构样例和物件。启动本地服务后，打开 [海岛](http://127.0.0.1:5176/b/?world=diver) 或 [海边咖啡馆](http://127.0.0.1:5176/b/?world=cafe)。测试时始终指定虚构人物，样例预览与个人文件分开。
 
-从自己的库长出来：照 `JUDGE.md` 让助手导出快照、做判断，然后跑 `node fangcun/user/fangcun.mjs --open`，得到双击就能打开的 `~/.protocol-chaos/fangcun/fangcun.html`。只想在 B 里看，跑 `node fangcun/user/grow.mjs`，再打开 http://127.0.0.1:5176/b/?auto=1 。B 用宣传版查看器装好的 three（`fangcun/viewer/node_modules/three`）。
+生成本人的世界时请按 [JUDGE.md](JUDGE.md) 选定资料范围和保存方式。打开生成的本人页，检查标题、图注和地点。授权给助手的文字可能由模型服务商处理。
 
 离线检查可以运行 `node fangcun/user/examples/preview.mjs /tmp/fangcun-examples.html`。在仓库根目录运行 `node --test fangcun/user/test/*.test.mjs` 检查来源、成对物件、镜头和隐私隔离。浏览器里用 `?world=cafe&style=paper` 直接看手绘，用 `?world=cafe&still=1&t=3&az=90&ui=0` 检查固定镜头。交互页和手绘页保留原面号，用于点选或给合批前的物件分配墨线编号。
 

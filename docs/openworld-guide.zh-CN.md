@@ -4,13 +4,13 @@
 
 ## 八个人，八个世界
 
-[在线参观八位虚构岛主的世界](https://chaos-xxl.github.io/protocol-chaos/?world=diver&lang=zh#people)。点画像进入场景，再点有标记的物件，就能看到它关联的记录。
+[在线参观八位虚构岛主的世界](https://chaos-xxl.github.io/openworld/?world=diver&lang=zh#people)。点画像进入场景，再点有标记的物件，就能看到它关联的记录。
 
 方寸根据每组记录的内容和数量生成场景。下面从[八组示例数据](../fangcun/user/examples/README.md)里选了三组，对照记录和画面，说明地形、建筑及物件的生成依据。点击图片可打开对应的场景。
 
 <table>
 <tr>
-<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/protocol-chaos/worlds/newmom.html?world=newmom&amp;lang=zh&amp;from=people"><img src="media/worlds/newmom.jpg" width="100%" alt="一栋带院子的大屋，正面剖开，看得见六间屋。"></a></td>
+<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/openworld/worlds/newmom.html?world=newmom&amp;lang=zh&amp;from=people"><img src="media/worlds/newmom.jpg" width="100%" alt="一栋带院子的大屋，正面剖开，看得见六间屋。"></a></td>
 <td valign="top">
 
 **罗佳宁 · 大屋。** 产品设计师，女儿九个月大。
@@ -23,7 +23,7 @@
 </td>
 </tr>
 <tr>
-<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/protocol-chaos/worlds/cafe.html?world=cafe&amp;lang=zh&amp;from=people"><img src="media/worlds/cafe.jpg" width="100%" alt="一座港口小镇：三栋楼沿石砌码头站成一排，前面的海里一块礁石上有座神庙。"></a></td>
+<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/openworld/worlds/cafe.html?world=cafe&amp;lang=zh&amp;from=people"><img src="media/worlds/cafe.jpg" width="100%" alt="一座港口小镇：三栋楼沿石砌码头站成一排，前面的海里一块礁石上有座神庙。"></a></td>
 <td valign="top">
 
 **郑屿 · 港口小镇。** 开咖啡馆、自己烘豆，天亮先下海冲浪再开门。
@@ -36,7 +36,7 @@
 </td>
 </tr>
 <tr>
-<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/protocol-chaos/worlds/skier.html?world=skier&amp;lang=zh&amp;from=people"><img src="media/worlds/skier.jpg" width="100%" alt="一座大雪山，山上是松林和缆车，山脚有一片湖。"></a></td>
+<td width="40%" valign="top"><a href="https://chaos-xxl.github.io/openworld/worlds/skier.html?world=skier&amp;lang=zh&amp;from=people"><img src="media/worlds/skier.jpg" width="100%" alt="一座大雪山，山上是松林和缆车，山脚有一片湖。"></a></td>
 <td valign="top">
 
 **隋峰 · 大雪山。** 在北京写结算系统，雪季的周末都在崇礼教人滑单板。
@@ -52,7 +52,7 @@
 
 <p align="center"><img src="media/turn-family-house.jpg" width="100%" alt="大屋从正面、右面、背面、左面看。"></p>
 
-<p align="center"><sub>大屋从正面、右面、背面、左面看。在<a href="https://chaos-xxl.github.io/protocol-chaos/?world=newmom&amp;lang=zh">实时的页面</a>里拖动可以转，还能开环境声。</sub></p>
+<p align="center"><sub>大屋从正面、右面、背面、左面看。在<a href="https://chaos-xxl.github.io/openworld/?world=newmom&amp;lang=zh">实时的页面</a>里拖动可以转，还能开环境声。</sub></p>
 
 ## 怎么运作
 
@@ -73,7 +73,7 @@ flowchart LR
 - **先回答，后记录。** 助手先回答你，再记下变化；整理的助手晚些把记下的原话整理进事情里。所以下一次对话，不管在同一个助手还是另一个，都从事情现在的样子接着来。
 - **库属于你。** 它是你电脑上的一个文件，几台电脑共用时放在你自己的服务器上。Protocol Chaos 没有自己的服务。
 
-任何 MCP 客户端都能接进来。[规范](../PROTOCOL.md)定义记录和操作，[兼容性测试](../conformance/README.md)检查任何服务端是否符合。
+任何 MCP 客户端都能接进来。[规范](https://github.com/chaos-xxl/protocol-chaos/blob/main/PROTOCOL.md)定义记录和操作，[兼容性测试](https://github.com/chaos-xxl/protocol-chaos/blob/main/conformance/README.md)检查任何服务端是否符合。
 
 下面是罗佳宁的库的一部分，那栋大屋就是从它长出来的。每个数字是这件事连同它所有下级的件数。
 
@@ -121,9 +121,9 @@ flowchart LR
 不用账号、不用 API，要 Node.js 20 以上。
 
 ~~~sh
-git clone https://github.com/chaos-xxl/protocol-chaos
-cd protocol-chaos
-npm install --prefix fangcun/viewer
+git clone https://github.com/chaos-xxl/openworld
+cd openworld
+npm ci --prefix fangcun/viewer
 node fangcun/user/serve.mjs
 ~~~
 
@@ -143,8 +143,8 @@ node fangcun/user/serve.mjs
 | **物件库** | 六十多种程序化的楼、树、家具和地标；越多越好，越精致越好 |
 | **手机和交互** | 提升手机缩放的流畅度，让小物件更容易点中，加入拍照模式 |
 
-**从哪下手。** 先把八个世界跑起来，挑一个从四个方向看（`?world=cafe&az=0`、`90`、`180`、`270`）。最让你难受的那一处就是很好的起点；也可以[试试手机上的方寸](https://github.com/chaos-xxl/protocol-chaos/issues/6)。代码是普通的 JavaScript，运行时只用 three.js：每种地形一个文件，在 [fangcun/user/core/land/](../fangcun/user/core/land/)（山城在 [core/place/](../fangcun/user/core/place/)）；物件在 [library.js](../fangcun/user/core/library.js)；渲染、动画和声音在 [fangcun/user/b/](../fangcun/user/b/)。提 PR 前，把八个人从四个方向看一遍，保持 60 帧，只用虚构的数据。
+**从哪下手。** 先把八个世界跑起来，挑一个从四个方向看（`?world=cafe&az=0`、`90`、`180`、`270`）。最让你难受的那一处就是很好的起点；也可以[试试手机上的方寸](https://github.com/chaos-xxl/openworld/issues/new?template=mobile.md)。代码是普通的 JavaScript，运行时只用 three.js：每种地形一个文件，在 [fangcun/user/core/land/](../fangcun/user/core/land/)（山城在 [core/place/](../fangcun/user/core/place/)）；物件在 [library.js](../fangcun/user/core/library.js)；渲染、动画和声音在 [fangcun/user/b/](../fangcun/user/b/)。提 PR 前，把八个人从四个方向看一遍，保持 60 帧，只用虚构的数据。
 
-**协议这边也欢迎帮忙。** 真实使用里协议不够用的案例；其他语言的实现（兼容性测试会告诉你写对了没有）；给更多助手做安装适配（每个助手是 [server/install.mjs](../server/install.mjs) 里的一个对象）；你常用的助手的真实会话验证。
+**协议这边也欢迎帮忙。** 真实使用里协议不够用的案例；其他语言的实现（兼容性测试会告诉你写对了没有）；给更多助手做安装适配（每个助手是 [server/install.mjs](https://github.com/chaos-xxl/protocol-chaos/blob/main/server/install.mjs) 里的一个对象）；你常用的助手的真实会话验证。
 
-**在哪聊。** 问题和想法去 [Discussions](https://github.com/chaos-xxl/protocol-chaos/discussions)，bug 和提案去 [issues](https://github.com/chaos-xxl/protocol-chaos/issues)，安全问题按 [SECURITY.md](../SECURITY.md) 私下报告。改动怎么决定，见 [CONTRIBUTING.md](../CONTRIBUTING.md)（英文）。
+**在哪聊。** [在这里提问题、建议和故障](https://github.com/chaos-xxl/openworld/issues)。安全问题按 [SECURITY.md](../SECURITY.md) 私下报告。提交代码前请读[贡献指南](../CONTRIBUTING.md)。

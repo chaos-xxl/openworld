@@ -99,7 +99,7 @@ node fangcun/desktop/ios/verify.mjs out/ios --simulator
   "mcpServers": {
     "openworld": {
       "command": "node",
-      "args": ["/path/to/protocol-chaos/fangcun/user/fangcun.mjs", "mcp"]
+      "args": ["/path/to/openworld/fangcun/user/fangcun.mjs", "mcp"]
     }
   }
 }

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Memory server and MCP · 记忆服务和协议
+    url: https://github.com/chaos-xxl/protocol-chaos/issues
+    about: Ask about storage, memory access and protocols.
+  - name: Security · 安全问题
+    url: https://github.com/chaos-xxl/openworld/blob/main/SECURITY.md
+    about: Please report sensitive issues privately.

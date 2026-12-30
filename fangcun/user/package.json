@@ -1,7 +1,7 @@
 {
   "name": "protocol-chaos-fangcun",
-  "version": "0.7.0",
-  "description": "Turn your Protocol Chaos stories into a tiny 3D world. Change the weather and rediscover old stories underground, all in one offline HTML page.",
+  "version": "0.8.0",
+  "description": "Build an offline 3D island from selected notes or Protocol Chaos memories. Explore your stories by clicking objects in OpenWorld.",
   "keywords": [
     "openworld",
     "protocol-chaos",
@@ -13,10 +13,10 @@
   ],
   "author": "Xue Xinglong",
   "license": "Apache-2.0",
-  "homepage": "https://chaos-xxl.github.io/protocol-chaos/",
+  "homepage": "https://chaos-xxl.github.io/openworld/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/chaos-xxl/protocol-chaos.git",
+    "url": "git+https://github.com/chaos-xxl/openworld.git",
     "directory": "fangcun/user"
   },
   "type": "module",
@@ -42,5 +42,8 @@
   "scripts": {
     "build": "node build.mjs",
     "prepack": "node build.mjs"
+  },
+  "bugs": {
+    "url": "https://github.com/chaos-xxl/openworld/issues"
   }
 }
